@@ -1,0 +1,55 @@
+This tool evaluates a Jinja2 template. It takes a template name, the template source code, and a JSON context object as input. It returns the rendered template as a string.
+
+### Example (OK)
+
+This is a basic example of a valid template.
+
+**Input:**
+```json
+{
+  "name": "tmpl-ok",
+  "source": "helo, {{ user.name }}",
+  "ctx": {
+    "user": {
+      "name": "wrld"
+    }
+  }
+}
+```
+
+**Output:**
+```json
+{
+  "result": "helo, wrld",
+  "error": null
+}
+```
+
+### Example (NG)
+
+This is an example of a template with a syntax error.
+
+**Input:**
+```json
+{
+  "name": "tmpl-ng",
+  "source": "helo, {{ user.name }",
+  "ctx": {
+    "user": {
+      "name": "wrld"
+    }
+  }
+}
+```
+
+**Output:**
+```json
+{
+  "result": "",
+  "error": {
+    "code": -1,
+    "message": "jinja execution error: syntax error: unexpected end of input, expected end of variable block (in ng-missing-close-update:1)"
+  }
+}
+```
+*Note: This error message is a sample. The exact wording and details may vary depending on the version of the Jinja evaluator and the specific syntax error.*
